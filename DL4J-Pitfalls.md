@@ -1,0 +1,3 @@
+##This is a list of problems and strange behavior of Dl4J that is good to know
+
+- If you are using the EarlyStopping system then note that if no model is built do to bad params you will not see any error until it attempts to save the last model. At that point, you will get a file exception because there is no model to write out. This is poor error handling. The system should let you know that no model was created and stop at that. 
