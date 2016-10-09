@@ -7,3 +7,6 @@ https://arxiv.org/pdf/1412.6806.pdf
 
 How to look at decay rates of the learning rate. (Brad)
 http://machinelearningmastery.com/using-learning-rate-schedules-deep-learning-models-python-keras/
+
+Documentation on learning Rate Policy
+http://deeplearning4j.org/doc/org/deeplearning4j/nn/conf/LearningRatePolicy.html
