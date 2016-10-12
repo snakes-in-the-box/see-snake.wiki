@@ -4,7 +4,7 @@ Project Description
 
 Research
 
-Technical Documentation
+DL4J Usage Challenges
 
 ##Project Description
 
