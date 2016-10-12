@@ -1,6 +1,20 @@
 One of the best resources on the web for comparing Deep Learning structures is [this site](http://rodrigob.github.io/are_we_there_yet/build/classification_datasets_results.html#43494641522d3130)
 which is a meticulous curation of academic papers and their benchmarks for various test datasets including the CIFAR-10.
 
+After surveying numerous papers we noticed a trend towards a certain network structure as follows:
+
+Input
+
+Convolutional Layer
+Pooling Layer
+
+Convolutional Layer
+Pooling Layer
+
+Dense Layer(or other aggregator)
+
+Output
+
 Particular suggestion for change form 32/64 on first convolutional layers to 96/192 out on 10/9  
 https://arxiv.org/pdf/1412.6806.pdf
 
