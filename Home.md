@@ -1,7 +1,5 @@
 # Welcome to the see-snake wiki!
 
-Project Description
-
 [Research](https://github.com/snakes-in-the-box/see-snake/wiki/Research)
 
 [DL4J Usage Challenges](https://github.com/snakes-in-the-box/see-snake/wiki/DL4J-Usage-Challenges)
