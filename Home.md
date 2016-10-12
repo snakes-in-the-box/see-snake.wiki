@@ -2,9 +2,9 @@
 
 Project Description
 
-Research
+[Research](https://github.com/snakes-in-the-box/see-snake/wiki/Research)
 
-DL4J Usage Challenges
+[DL4J Usage Challenges](https://github.com/snakes-in-the-box/see-snake/wiki/DL4J-Usage-Challenges)
 
 ##Project Description
 
