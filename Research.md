@@ -17,6 +17,8 @@ Dense Layer(or other aggregator)
 
 Output
 
+There are many variations to this model such as alternating convolutional and pooling layers 3 times instead of 2, or having several dense layers, but this basic structure formed the basis for many of our experiments.
+
 Particular suggestion for change form 32/64 on first convolutional layers to 96/192 out on 10/9  
 https://arxiv.org/pdf/1412.6806.pdf
 
