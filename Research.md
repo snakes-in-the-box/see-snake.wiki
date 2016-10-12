@@ -6,9 +6,11 @@ After surveying numerous papers we noticed a trend towards a certain network str
 Input
 
 Convolutional Layer
+
 Pooling Layer
 
 Convolutional Layer
+
 Pooling Layer
 
 Dense Layer(or other aggregator)
