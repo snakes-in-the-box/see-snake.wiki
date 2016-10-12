@@ -1,12 +1,10 @@
 # Welcome to the see-snake wiki!
 
-Contents:
-
 Project Description
 
 Research
 
-DL4J Pitfalls
+Technical Documentation
 
 ##Project Description
 
