@@ -191,3 +191,7 @@ It was _after_ we removed the deprecated object and instead used the .setInputTy
     [trace] Stack trace suppressed: run last compile:run for the full output.
     [error] (compile:run) Nonzero exit code: 1
     [error] Total time: 8 s, completed Oct 8, 2016 7:26:41 PM
+
+When we were using the deprecated method for configuring the network we did not receive this error. Neither after updating the configuration to the newest method when we used a filter size of 5,5 did we receive the error. It was only when trying to use our desired filter size of 3,3 with newest configuration did this error occur. We did our best to find the source of the error and how we could remedy it, but there was nothing we were able to change to allow our filter size of 3,3 to work with the newest configuration. So we were forced to return to using the deprecated method of configuration for our network.
+
+As for suggested solutions to this issue, as it is some very specific case that occurs in the inner-workings of the .setInputType(InputType.convolutionalFlat(32,32,3)) method, we were never able to identify the specific source of the problem other than that it is the most recent configuration method that causes it. The only solution we had was to use the deprecated method, but this is clearly an issue since a method that has been deprecated should by definition neven be needed, but at the moment it is actually more stable than the new method.
