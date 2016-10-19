@@ -27,6 +27,26 @@ The method to do so based on the example provided by DeepLearning4J was as follo
         }
     }
 
+This pipeline was able to read in the images as needed, and returned a 90-10 split of the data to be used as training and testing sets respectively. In order to have the pipeline return the entire training set as a single data set we modified the code as follows:
+
+    def pipeline(path:String):DataSetIterator =
+        try {
+            val parentDir: File = new File(path)
+            val filesInDir: FileSplit = new FileSplit(parentDir, allowedExtensions)
+            val labelMaker: ParentPathLabelGenerator = new ParentPathLabelGenerator()
+            val pathFilter: BalancedPathFilter = new BalancedPathFilter(randNumGen, allowedExtensions, labelMaker)
+            val filesInDirSplit: Array[InputSplit] = filesInDir.sample(pathFilter, 100, 0)
+            val record: ImageRecordReader = new ImageRecordReader(height, width, channels, labelMaker)
+            record.initialize(filesInDirSplit(0))
+            val data: DataSetIterator = new RecordReaderDataSetIterator(record, 10, 1, outputNum)
+            data
+    }   catch {
+            case ex:Exception => println(ex.toString)
+            System.exit(-1)
+            return null
+        }
+    }
+
 
 
  
