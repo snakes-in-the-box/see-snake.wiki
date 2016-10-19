@@ -1,4 +1,4 @@
-Pipeline Issue:
+# Pipeline Issue:
 
 Our data was organized in the following structure: There was a directory 'train' that contained all of our training data, which held sub-directories named for each of the categories (airplane, automobile etc.) containing the images associated with each category. We need our image pipeline to be able to read in all of the images, identify their features, vectorize the image, and label them according to the category directory they were in. 
 
