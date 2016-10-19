@@ -17,7 +17,7 @@ After surveying numerous papers we noticed a trend towards a certain network str
 
 7. Output
 
-There are many variations to this model such as alternating convolutional and pooling layers 3 times instead of 2, or having several dense layers, but this basic structure formed the basis for many of our experiments. The final network we used for most of our testing is exactly described in the [DL4J challenges page](https://github.com/snakes-in-the-box/see-snake/wiki/DL4J-Usage-Challenges).
+There are many variations to this model such as alternating convolutional and pooling layers 3 times instead of 2, or having several dense layers, but this basic structure formed the basis for many of our experiments. The final networks we used for most of our testing is described in the [DL4J challenges page](https://github.com/snakes-in-the-box/see-snake/wiki/DL4J-Usage-Challenges) and in our source code.
 
 It is worth noting that not all sucessfull approaches to this problem use the alternating convolutional-pooling design. Of particular note is [this paper](https://arxiv.org/pdf/1412.6806.pdf) which details an all-convolutional network for use on the CIFAR-10 dataset. During our research a direct copy of this network design was tested but failed to converge on any reasonable accuracy.
 
