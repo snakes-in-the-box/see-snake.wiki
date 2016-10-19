@@ -3,19 +3,19 @@ which is a meticulous curation of academic papers and their benchmarks for vario
 
 After surveying numerous papers we noticed a trend towards a certain network structure as follows:
 
-Input
+1. Input
 
-Convolutional Layer
+2. Convolutional Layer
 
-Pooling Layer
+3. Pooling Layer
 
-Convolutional Layer
+4. Convolutional Layer
 
-Pooling Layer
+5. Pooling Layer
 
-Dense Layer(or other aggregator)
+6. Dense Layer(or other aggregator)
 
-Output
+7. Output
 
 There are many variations to this model such as alternating convolutional and pooling layers 3 times instead of 2, or having several dense layers, but this basic structure formed the basis for many of our experiments. The final network we used for most of our testing is exactly described in the [DL4J challenges page](https://github.com/snakes-in-the-box/see-snake/wiki/DL4J-Usage-Challenges).
 
