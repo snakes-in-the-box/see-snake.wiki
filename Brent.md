@@ -63,46 +63,45 @@ We do have some suggestions for the remedy of this issue. Firstly, we would like
 
 As we were doing image processing, we decided to use a convolutional network as our neural net structure. The example code for creating and configuring a convolutional neural net as provided by the DeepLearning4J website is as follows (it has since been modified it seems but this is how we saw it when we were working on the project):
 
- `MultiLayerConfiguration.Builder builder = new NeuralNetConfiguration.Builder()`
-                `.seed(seed)`
-                `.iterations(iterations) // Training iterations as above`
-                `.regularization(true).l2(0.0005)`
-                `.learningRate(.01)//.biasLearningRate(0.02)`
-                `.learningRateDecayPolicy(LearningRatePolicy.Inverse).lrPolicyDecayRate(0.001).lrPolicyPower(0.75)`
-                `.weightInit(WeightInit.XAVIER)`
-                `.optimizationAlgo(OptimizationAlgorithm.STOCHASTIC_GRADIENT_DESCENT)`
-                `.updater(Updater.NESTEROVS).momentum(0.9)`
-                `.list()`
-                `.layer(0, new ConvolutionLayer.Builder(5, 5)`
-                        `.nIn(nChannels)`
-                        `.stride(1, 1)`
-                        `.nOut(20)`
-                        `.activation("identity")`
-                        `.build())`
-                `.layer(1, new SubsamplingLayer.Builder(SubsamplingLayer.PoolingType.MAX)`
-                        `.kernelSize(2,2)`
-                        `.stride(2,2)`
-                        `.build())`
-                `.layer(2, new ConvolutionLayer.Builder(5, 5)`
-                        `//Note that nIn need not be specified in later layers`
-                        `.stride(1, 1)`
-                        `.nOut(50)`
-                        `.activation("identity")`
-                        `.build())`
-                `.layer(3, new SubsamplingLayer.Builder(SubsamplingLayer.PoolingType.MAX)`
-                        `.kernelSize(2,2)`
-                        `.stride(2,2)`
-                        `.build())`
-                `.layer(4, new DenseLayer.Builder().activation("relu")`
-                        `.nOut(500).build())`
-                `.layer(5, new OutputLayer.Builder(LossFunctions.LossFunction.NEGATIVELOGLIKELIHOOD)`
-                        `.nOut(outputNum)`
-                        `.activation("softmax")`
-                        `.build())`
-                `.backprop(true).pretrain(false);`
+    MultiLayerConfiguration.Builder builder = new NeuralNetConfiguration.Builder()
+        .seed(seed)
+        .iterations(iterations)
+         .regularization(true).l2(0.0005)
+         .learningRate(.01)
+         .learningRateDecayPolicy(LearningRatePolicy.Inverse).lrPolicyDecayRate(0.001).lrPolicyPower(0.75)
+         .weightInit(WeightInit.XAVIER)
+         .optimizationAlgo(OptimizationAlgorithm.STOCHASTIC_GRADIENT_DESCENT)
+         .updater(Updater.NESTEROVS).momentum(0.9)
+         .list()
+         .layer(0, new ConvolutionLayer.Builder(5, 5)
+             .nIn(nChannels)
+             .stride(1, 1)
+             .nOut(20)
+             .activation("identity")
+             .build())
+         .layer(1, new SubsamplingLayer.Builder(SubsamplingLayer.PoolingType.MAX)
+             .kernelSize(2,2)
+             .stride(2,2)
+             .build())
+         .layer(2, new ConvolutionLayer.Builder(5, 5)
+             .stride(1, 1)
+             .nOut(50)
+             .activation("identity")
+             .build())
+         .layer(3, new SubsamplingLayer.Builder(SubsamplingLayer.PoolingType.MAX)
+             .kernelSize(2,2)
+             .stride(2,2)
+             .build())
+             .layer(4, new DenseLayer.Builder().activation("relu")
+             .nOut(500).build())
+         .layer(5, new OutputLayer.Builder(LossFunctions.LossFunction.NEGATIVELOGLIKELIHOOD)
+             .nOut(outputNum)
+             .activation("softmax")
+             .build())
+         .backprop(true).pretrain(false);
 
-        `new ConvolutionLayerSetup(builder, 32, 32, 3)`
-        `MultiLayerConfiguration conf = builder.build();`
-        `MultiLayerNetwork model = new MultiLayerNetwork(conf);`
-        `model.init();`
+         new ConvolutionLayerSetup(builder, 28, 28, 3)
+         MultiLayerConfiguration conf = builder.build();
+         MultiLayerNetwork model = new MultiLayerNetwork(conf);
+         model.init();
  
