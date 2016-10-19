@@ -58,4 +58,51 @@ We do have some suggestions for the remedy of this issue. Firstly, we would like
 1. Add to the BalancedPathFilter class in either the constructor or as a method the ability for the user to explicitly define the category label vector in the order they will correspond to the numeric classification vector. This should be possible since after the creation of the first mini-batch, the BalancedPathFilter itself has already defined the categories ordering as in subsequent mini-batches they are all identical, therefore explicitly defining the categories before the first mini-batch should not interfere with its operation.
 
 2. Should #1 not prove possible, instead allow a remapping of categorical numeric values to be done by the MultiLayerNetwork (or other such similar) class. There are a multitude of ways this could be accomplished. One such way is have the model has been trained using .fit(), either inherently or by a method call from the user, it stores the string array of labels from the data set (it assumes they are in their corresponding numeric order). Then, when a user calls either predict or output on their testing set, there would be an overloaded version of the method that allows them to pass in a string array of the labels for their testing data in whatever order they may be in, and the network would then create a map of its indexes to the indexes of the testing labels, allowing for it to output the correct predicted category numeric values as expected by the user. This technique would add a negligible amount of space and time to the operation of the network, and is only one of many ways this solution could be implemented.
+
+# Convolutional Network Configuration Issue
+
+As we were doing image processing, we decided to use a convolutional network as our neural net structure. The example code for creating and configuring a convolutional neural net as provided by the DeepLearning4J website is as follows (it has since been modified it seems but this is how we saw it when we were working on the project):
+
+ MultiLayerConfiguration.Builder builder = new NeuralNetConfiguration.Builder()
+                .seed(seed)
+                .iterations(iterations) // Training iterations as above
+                .regularization(true).l2(0.0005)
+                .learningRate(.01)//.biasLearningRate(0.02)
+                .learningRateDecayPolicy(LearningRatePolicy.Inverse).lrPolicyDecayRate(0.001).lrPolicyPower(0.75)
+                .weightInit(WeightInit.XAVIER)
+                .optimizationAlgo(OptimizationAlgorithm.STOCHASTIC_GRADIENT_DESCENT)
+                .updater(Updater.NESTEROVS).momentum(0.9)
+                .list()
+                .layer(0, new ConvolutionLayer.Builder(5, 5)
+                        .nIn(nChannels)
+                        .stride(1, 1)
+                        .nOut(20)
+                        .activation("identity")
+                        .build())
+                .layer(1, new SubsamplingLayer.Builder(SubsamplingLayer.PoolingType.MAX)
+                        .kernelSize(2,2)
+                        .stride(2,2)
+                        .build())
+                .layer(2, new ConvolutionLayer.Builder(5, 5)
+                        //Note that nIn need not be specified in later layers
+                        .stride(1, 1)
+                        .nOut(50)
+                        .activation("identity")
+                        .build())
+                .layer(3, new SubsamplingLayer.Builder(SubsamplingLayer.PoolingType.MAX)
+                        .kernelSize(2,2)
+                        .stride(2,2)
+                        .build())
+                .layer(4, new DenseLayer.Builder().activation("relu")
+                        .nOut(500).build())
+                .layer(5, new OutputLayer.Builder(LossFunctions.LossFunction.NEGATIVELOGLIKELIHOOD)
+                        .nOut(outputNum)
+                        .activation("softmax")
+                        .build())
+                .backprop(true).pretrain(false);
+
+        new ConvolutionLayerSetup(builder, 32, 32, 3)
+        MultiLayerConfiguration conf = builder.build();
+        MultiLayerNetwork model = new MultiLayerNetwork(conf);
+        model.init();
  
