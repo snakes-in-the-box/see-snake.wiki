@@ -57,5 +57,5 @@ We do have some suggestions for the remedy of this issue. Firstly, we would like
 
 1. Add to the BalancedPathFilter class in either the constructor or as a method the ability for the user to explicitly define the category label vector in the order they will correspond to the numeric classification vector. This should be possible since after the creation of the first mini-batch, the BalancedPathFilter itself has already defined the categories ordering as in subsequent mini-batches they are all identical, therefore explicitly defining the categories before the first mini-batch should not interfere with its operation.
 
-2.
+2. test
  
