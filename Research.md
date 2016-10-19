@@ -17,10 +17,9 @@ Dense Layer(or other aggregator)
 
 Output
 
-There are many variations to this model such as alternating convolutional and pooling layers 3 times instead of 2, or having several dense layers, but this basic structure formed the basis for many of our experiments. The final network we used for most of our testing is exactly described in the [DL4J challenges page](https://github.com/snakes-in-the-box/see-snake/wiki/DL4J-Usage-Challenges)
+There are many variations to this model such as alternating convolutional and pooling layers 3 times instead of 2, or having several dense layers, but this basic structure formed the basis for many of our experiments. The final network we used for most of our testing is exactly described in the [DL4J challenges page](https://github.com/snakes-in-the-box/see-snake/wiki/DL4J-Usage-Challenges).
 
-Particular suggestion for change form 32/64 on first convolutional layers to 96/192 out on 10/9  
-https://arxiv.org/pdf/1412.6806.pdf
+It is worth noting that not all sucessfull approaches to this problem use the alternating convolutional-pooling design. Of particular note is [this paper](https://arxiv.org/pdf/1412.6806.pdf) which details an all-convolutional network for use on the CIFAR-10 dataset. During our research a direct copy of this network design was tested but failed to converge on any reasonable accuracy.
 
 How to look at decay rates of the learning rate. (Brad)
 http://machinelearningmastery.com/using-learning-rate-schedules-deep-learning-models-python-keras/
